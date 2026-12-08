@@ -1,0 +1,10 @@
+Worker_ID,Plan_Code,Plan_Name,Coverage_Tier,Start_Date,End_Date,Employee_Cost,Employer_Cost,Pay_Frequency
+W10001,MEDICAL,Core Medical,EE,2026-01-01,2026-12-31,45.00,150.00,Biweekly
+W10002,DENTAL,Dental Basic,EE+Fam,2026-01-01,2026-12-31,18.50,42.00,Biweekly
+W10003,VISION,Vision Standard,FAM,2026-01-01,2026-12-31,6.00,12.00,Biweekly
+,MEDICAL,Core Medical,EE,2026-01-01,2026-12-31,45.00,150.00,Biweekly
+W10005,LIFE,Basic Life,EE,2026-02-30,2026-12-31,4.00,10.00,Monthly
+W10006,LIFE,Basic Life,EE,2026-07-01,2026-06-30,4.00,10.00,Monthly
+W10007,HSA,Health Spending Account,EE,2026-01-01,2026-12-31,-10.00,25.00,Monthly
+W10008,MEDICAL,Core Medical,EE,2026-01-01,2026-12-31,45.00,150.00,Every Friday
+W10001,MEDICAL,Core Medical,EE,2026-01-01,2026-12-31,45.00,150.00,Biweekly

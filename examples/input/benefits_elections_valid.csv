@@ -1,0 +1,3 @@
+Worker_ID,Plan_Code,Plan_Name,Coverage_Tier,Start_Date,End_Date,Employee_Cost,Employer_Cost,Pay_Frequency
+W20001,MEDICAL,Core Medical,EE,2026-01-01,2026-12-31,45.00,150.00,Biweekly
+W20002,DENTAL,Dental Basic,EE+Fam,2026-01-01,2026-12-31,18.50,42.00,Biweekly

@@ -1,0 +1,61 @@
+# Rules for the synthetic benefits-election CSV used by the first milestone.
+required_columns:
+  - Worker_ID
+  - Plan_Code
+  - Plan_Name
+  - Coverage_Tier
+  - Start_Date
+  - End_Date
+  - Employee_Cost
+  - Employer_Cost
+  - Pay_Frequency
+
+required_fields:
+  - Worker_ID
+  - Plan_Code
+  - Plan_Name
+  - Coverage_Tier
+  - Start_Date
+  - End_Date
+  - Employee_Cost
+  - Employer_Cost
+  - Pay_Frequency
+
+allowed_values:
+  Coverage_Tier:
+    rule_id: TIER001
+    values:
+      - EE
+      - EE+SP
+      - EE+Ch
+      - EE+Fam
+      - EE+1
+      - EE+2
+      - EE+DPCH
+  Pay_Frequency:
+    rule_id: FREQ001
+    values:
+      - Weekly
+      - Biweekly
+      - Semimonthly
+      - Monthly
+
+date_format: "%Y-%m-%d"
+date_fields:
+  - Start_Date
+  - End_Date
+
+date_relationships:
+  - start_field: Start_Date
+    end_field: End_Date
+    rule_id: DATERANGE001
+    message: End_Date must be on or after Start_Date.
+
+non_negative_numeric_fields:
+  - Employee_Cost
+  - Employer_Cost
+
+unique_by:
+  - Worker_ID
+  - Plan_Code
+  - Start_Date
