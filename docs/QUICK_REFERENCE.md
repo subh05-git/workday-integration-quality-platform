@@ -22,15 +22,23 @@ If PowerShell blocks virtual-environment activation, use the venv's Python direc
 
 ## Run the application
 
-```powershell
-python -m workday_quality.cli examples/input/benefits_elections.csv --rules config/benefits_rules.yaml
-```
-
-The `benefits_elections.csv` file intentionally contains invalid rows. Seeing findings and exit code 1 is expected. For a clean run, use:
+Validate the deliberately invalid sample and export findings:
 
 ```powershell
-python -m workday_quality.cli examples/input/benefits_elections_valid.csv --rules config/benefits_rules.yaml
+python -m workday_quality.cli examples/input/benefits_elections.csv --rules config/benefits_rules.yaml --report-csv reports/benefits_validation_issues.csv
 ```
+
+Open `reports/benefits_validation_issues.csv` in Excel. The application creates the `reports` folder automatically. The CSV includes the source filename, CSV line number, rule ID, severity, field, value, and message. The terminal summary also separates row-level errors from file-level errors such as missing required columns.
+
+A validation report is written even when there are no issues; in that case, the file contains only the column headers. Reports use UTF-8 with a byte-order mark for spreadsheet compatibility.
+
+For a clean run, use:
+
+```powershell
+python -m workday_quality.cli examples/input/benefits_elections_valid.csv --rules config/benefits_rules.yaml --report-csv reports/valid_file_issues.csv
+```
+
+The intentionally invalid sample returns exit code `1` because validation findings exist. This is expected; it is not an application crash. Exit code `0` means the file passed validation. Exit code `2` indicates an input, configuration, or report-writing error.
 
 ## Run automated checks
 
@@ -43,8 +51,10 @@ python -m ruff check .
 
 ```powershell
 git status
+git diff
 git add .
-git commit -m "feat: add configurable CSV validation engine"
+git diff --staged
+git commit -m "feat: export validation findings to CSV reports"
 git push origin main
 ```
 
@@ -67,6 +77,7 @@ git push origin main
 - **PowerShell says scripts are disabled:** Do not change the machine-wide execution policy. Use `.venv\\Scripts\\python.exe` directly as shown above.
 - **Git says there is nothing to commit:** Check `git status`; the files may already be committed.
 - **Push is rejected because the remote contains work:** Run `git pull --ff-only origin main`, resolve any reported conflict before trying to push again.
+- **The report is not visible in Git changes:** The `reports/` folder is intentionally ignored by Git; reports are generated output, not source code. The report remains on your computer and can be regenerated.
 
 ## Safe repository practices
 
