@@ -2,15 +2,13 @@
 
 A Python application for validating, analyzing, and reconciling synthetic Workday-style integration files.
 
-The first release focuses on configurable CSV validation. XML validation, file reconciliation, richer reports, and a dashboard will be added in later milestones.
-
 ## Current capabilities
 
-- Read CSV files using Python's standard-library CSV reader.
-- Load validation rules from YAML instead of hardcoding business rules.
+- Read CSV input files using Python's standard-library CSV reader.
+- Load YAML validation rules and validate their structure before processing data.
 - Check required columns and values, allowed values, dates, numeric values, and duplicate business keys.
-- Report row-level issues in the terminal.
-- Export validation findings to an Excel-friendly CSV report, including header-level issues.
+- Export findings to Excel-friendly CSV and machine-readable JSON reports.
+- Generate summary counts and structured issue details in JSON.
 - Run automated tests with Pytest.
 
 ## Technology
@@ -22,49 +20,44 @@ The first release focuses on configurable CSV validation. XML validation, file r
 
 ## Local setup (Windows / PyCharm)
 
-Create and activate a virtual environment:
-
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-Install the project and development tools:
-
-```powershell
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-Run the deliberately invalid sample (validation findings are expected):
+## Run validation
+
+CSV and JSON reports can be generated together:
 
 ```powershell
-python -m workday_quality.cli examples/input/benefits_elections.csv --rules config/benefits_rules.yaml
+python -m workday_quality.cli examples/input/benefits_elections.csv --rules config/benefits_rules.yaml --report-csv reports/benefits_validation_issues.csv --report-json reports/benefits_validation_issues.json
 ```
 
-To write findings to a CSV report (the output folder is created automatically):
+JSON only:
 
 ```powershell
-python -m workday_quality.cli examples/input/benefits_elections.csv --rules config/benefits_rules.yaml --report-csv reports/benefits_validation_issues.csv
+python -m workday_quality.cli examples/input/benefits_elections.csv --rules config/benefits_rules.yaml --report-json reports/benefits_validation_issues.json
 ```
 
-The report is written with UTF-8 encoding compatible with Excel. A clean input produces a header-only report.
-
-Run the clean sample (expected to pass):
+Run the clean sample:
 
 ```powershell
-python -m workday_quality.cli examples/input/benefits_elections_valid.csv --rules config/benefits_rules.yaml
+python -m workday_quality.cli examples/input/benefits_elections_valid.csv --rules config/benefits_rules.yaml --report-json reports/valid_file_issues.json
 ```
 
-Run tests and lint checks:
+A clean input returns exit code `0`; validation findings return `1`; input, configuration, or report-writing errors return `2`. A non-zero validation exit code is expected for the deliberately invalid sample.
+
+## Automated checks
 
 ```powershell
-python -m pytest
+python -m pytest -v
 python -m ruff check .
 ```
-
-The sample input deliberately contains invalid records. A non-zero exit code from the sample validation is expected when validation issues are found; the test suite should still pass.
 
 ## Data privacy
 
 Only use synthetic or explicitly approved, non-confidential data in this public repository. Never commit employee personal information, payroll details, customer files, credentials, tokens, or employer-owned confidential data.
+
+See `docs/MILESTONE_3_GUIDE.md` for milestone-specific instructions.
